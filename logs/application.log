@@ -1,0 +1,257 @@
+2026-12-10 20:30:24 | INFO     | src.data_ingestion:data_ingestion:29 | Data Ingestion Completed Successfully with (50000, 30)
+2026-12-10 20:30:24 | INFO     | src.data_ingestion:data_ingestion:30 | Dataset Columns ....Index(['record_id', 'timestamp', 'mine_id', 'conveyor_id', 'idler_id',
+       'vibration_rms', 'vibration_peak', 'vibration_kurtosis',
+       'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude',
+       'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature',
+       'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity',
+       'dust_concentration', 'moisture_level', 'operating_hours',
+       'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours',
+       'last_maintenance_hours', 'previous_failure_count',
+       'seal_condition_score', 'bearing_age_months', 'failure_within_7_days'],
+      dtype='str')
+2026-12-10 20:30:24 | INFO     | src.data_preprocessing:data_preprocessing:33 | The Data Preprocessing Started......
+2026-12-10 20:30:24 | INFO     | src.data_preprocessing:data_preprocessing:40 | After dropping duplicated values : (50000, 30)
+2026-12-10 20:30:24 | INFO     | src.data_preprocessing:data_preprocessing:56 | Independent Columns (X): Index(['vibration_rms', 'vibration_peak', 'vibration_kurtosis',
+       'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude',
+       'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature',
+       'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity',
+       'dust_concentration', 'moisture_level', 'operating_hours',
+       'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours',
+       'last_maintenance_hours', 'previous_failure_count',
+       'seal_condition_score', 'bearing_age_months'],
+      dtype='str')
+2026-12-10 20:30:24 | INFO     | src.data_preprocessing:data_preprocessing:57 | Target Column (y): failure_within_7_days
+2026-12-10 20:30:24 | INFO     | src.data_preprocessing:data_preprocessing:68 | Train Data Shape: (35000, 24) | Test Data Shape: (15000, 24)
+2026-12-10 20:30:24 | INFO     | src.data_preprocessing:data_preprocessing:109 | Transform Train Data Shape: (35000, 24) | Transform Test Data Shape: (15000, 24)
+2026-12-10 20:30:25 | INFO     | src.data_preprocessing:data_preprocessing:125 | Before Resample y_train: (35000,) | After Resample y_train: (65760,)
+2026-12-10 20:30:25 | INFO     | src.data_preprocessing:data_preprocessing:133 | The Data Preprocessing Completed Successfully .....
+2026-12-10 20:31:24 | ERROR    | src.model_builder:model_build:47 | Exception occurred in model_build function: {e}
+Traceback (most recent call last):
+  File "C:\MLOps_CoalMine_Bearing_Predictive_Maintenance\main.py", line 18, in <module>
+    main()
+  File "C:\MLOps_CoalMine_Bearing_Predictive_Maintenance\main.py", line 15, in main
+    automl = model_build(X_train_resample,y_train_resample)
+> File "C:\MLOps_CoalMine_Bearing_Predictive_Maintenance\src\model_builder.py", line 32, in model_build
+    automl.fit(X_train_resample,
+  File "C:\MLOps_CoalMine_Bearing_Predictive_Maintenance\.venv\Lib\site-packages\flaml\automl\automl.py", line 2746, in fit
+    self._search()
+  File "C:\MLOps_CoalMine_Bearing_Predictive_Maintenance\.venv\Lib\site-packages\flaml\automl\automl.py", line 3318, in _search
+    self._search_sequential()
+  File "C:\MLOps_CoalMine_Bearing_Predictive_Maintenance\.venv\Lib\site-packages\flaml\automl\automl.py", line 3126, in _search_sequential
+    analysis = tune.run(
+  File "C:\MLOps_CoalMine_Bearing_Predictive_Maintenance\.venv\Lib\site-packages\flaml\tune\tune.py", line 905, in run
+    result = evaluation_function(trial_to_run.config)
+  File "C:\MLOps_CoalMine_Bearing_Predictive_Maintenance\.venv\Lib\site-packages\flaml\automl\state.py", line 305, in _compute_with_config_base
+    ) = compute_estimator(
+  File "C:\MLOps_CoalMine_Bearing_Predictive_Maintenance\.venv\Lib\site-packages\flaml\automl\ml.py", line 379, in compute_estimator
+    val_loss, metric_for_logging, train_time, pred_time = get_val_loss(
+  File "C:\MLOps_CoalMine_Bearing_Predictive_Maintenance\.venv\Lib\site-packages\flaml\automl\ml.py", line 543, in get_val_loss
+    estimator.fit(X_train, y_train, budget=budget, free_mem_ratio=free_mem_ratio, **fit_kwargs)
+  File "C:\MLOps_CoalMine_Bearing_Predictive_Maintenance\.venv\Lib\site-packages\flaml\automl\model.py", line 324, in fit
+    train_time = self._fit(X_train, y_train, **kwargs)
+  File "C:\MLOps_CoalMine_Bearing_Predictive_Maintenance\.venv\Lib\site-packages\flaml\automl\model.py", line 271, in _fit
+    model = self.estimator_class(**self.params)
+TypeError: LogisticRegression.__init__() got an unexpected keyword argument 'n_jobs'
+2026-12-10 20:37:03 | INFO     | src.data_ingestion:data_ingestion:29 | Data Ingestion Completed Successfully with (50000, 30)
+2026-12-10 20:37:03 | INFO     | src.data_ingestion:data_ingestion:30 | Dataset Columns ....Index(['record_id', 'timestamp', 'mine_id', 'conveyor_id', 'idler_id',
+       'vibration_rms', 'vibration_peak', 'vibration_kurtosis',
+       'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude',
+       'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature',
+       'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity',
+       'dust_concentration', 'moisture_level', 'operating_hours',
+       'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours',
+       'last_maintenance_hours', 'previous_failure_count',
+       'seal_condition_score', 'bearing_age_months', 'failure_within_7_days'],
+      dtype='str')
+2026-12-10 20:37:03 | INFO     | src.data_preprocessing:data_preprocessing:33 | The Data Preprocessing Started......
+2026-12-10 20:37:03 | INFO     | src.data_preprocessing:data_preprocessing:40 | After dropping duplicated values : (50000, 30)
+2026-12-10 20:37:03 | INFO     | src.data_preprocessing:data_preprocessing:56 | Independent Columns (X): Index(['vibration_rms', 'vibration_peak', 'vibration_kurtosis',
+       'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude',
+       'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature',
+       'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity',
+       'dust_concentration', 'moisture_level', 'operating_hours',
+       'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours',
+       'last_maintenance_hours', 'previous_failure_count',
+       'seal_condition_score', 'bearing_age_months'],
+      dtype='str')
+2026-12-10 20:37:03 | INFO     | src.data_preprocessing:data_preprocessing:57 | Target Column (y): failure_within_7_days
+2026-12-10 20:37:03 | INFO     | src.data_preprocessing:data_preprocessing:68 | Train Data Shape: (35000, 24) | Test Data Shape: (15000, 24)
+2026-12-10 20:37:03 | INFO     | src.data_preprocessing:data_preprocessing:109 | Transform Train Data Shape: (35000, 24) | Transform Test Data Shape: (15000, 24)
+2026-12-10 20:37:04 | INFO     | src.data_preprocessing:data_preprocessing:125 | Before Resample y_train: (35000,) | After Resample y_train: (65760,)
+2026-12-10 20:37:04 | INFO     | src.data_preprocessing:data_preprocessing:133 | The Data Preprocessing Completed Successfully .....
+2026-12-10 20:46:43 | INFO     | src.data_ingestion:data_ingestion:29 | Data Ingestion Completed Successfully with (50000, 30)
+2026-12-10 20:46:43 | INFO     | src.data_ingestion:data_ingestion:30 | Dataset Columns ....Index(['record_id', 'timestamp', 'mine_id', 'conveyor_id', 'idler_id',
+       'vibration_rms', 'vibration_peak', 'vibration_kurtosis',
+       'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude',
+       'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature',
+       'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity',
+       'dust_concentration', 'moisture_level', 'operating_hours',
+       'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours',
+       'last_maintenance_hours', 'previous_failure_count',
+       'seal_condition_score', 'bearing_age_months', 'failure_within_7_days'],
+      dtype='str')
+2026-12-10 20:46:43 | INFO     | src.data_preprocessing:data_preprocessing:33 | The Data Preprocessing Started......
+2026-12-10 20:46:43 | INFO     | src.data_preprocessing:data_preprocessing:40 | After dropping duplicated values : (50000, 30)
+2026-12-10 20:46:43 | INFO     | src.data_preprocessing:data_preprocessing:56 | Independent Columns (X): Index(['vibration_rms', 'vibration_peak', 'vibration_kurtosis',
+       'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude',
+       'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature',
+       'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity',
+       'dust_concentration', 'moisture_level', 'operating_hours',
+       'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours',
+       'last_maintenance_hours', 'previous_failure_count',
+       'seal_condition_score', 'bearing_age_months'],
+      dtype='str')
+2026-12-10 20:46:43 | INFO     | src.data_preprocessing:data_preprocessing:57 | Target Column (y): failure_within_7_days
+2026-12-10 20:46:43 | INFO     | src.data_preprocessing:data_preprocessing:68 | Train Data Shape: (35000, 24) | Test Data Shape: (15000, 24)
+2026-12-10 20:46:43 | INFO     | src.data_preprocessing:data_preprocessing:109 | Transform Train Data Shape: (35000, 24) | Transform Test Data Shape: (15000, 24)
+2026-12-10 20:46:44 | INFO     | src.data_preprocessing:data_preprocessing:125 | Before Resample y_train: (35000,) | After Resample y_train: (65760,)
+2026-12-10 20:46:44 | INFO     | src.data_preprocessing:data_preprocessing:133 | The Data Preprocessing Completed Successfully .....
+2026-12-10 20:47:43 | ERROR    | src.model_builder:model_build:48 | Exception occurred in model_build function: {e}
+Traceback (most recent call last):
+  File "C:\MLOps_CoalMine_Bearing_Predictive_Maintenance\main.py", line 19, in <module>
+    main()
+  File "C:\MLOps_CoalMine_Bearing_Predictive_Maintenance\main.py", line 16, in main
+    automl = model_build(X_train_resample,y_train_resample)
+> File "C:\MLOps_CoalMine_Bearing_Predictive_Maintenance\src\model_builder.py", line 33, in model_build
+    automl.fit(X_train_resample,
+  File "C:\MLOps_CoalMine_Bearing_Predictive_Maintenance\.venv\Lib\site-packages\flaml\automl\automl.py", line 2746, in fit
+    self._search()
+  File "C:\MLOps_CoalMine_Bearing_Predictive_Maintenance\.venv\Lib\site-packages\flaml\automl\automl.py", line 3318, in _search
+    self._search_sequential()
+  File "C:\MLOps_CoalMine_Bearing_Predictive_Maintenance\.venv\Lib\site-packages\flaml\automl\automl.py", line 3126, in _search_sequential
+    analysis = tune.run(
+  File "C:\MLOps_CoalMine_Bearing_Predictive_Maintenance\.venv\Lib\site-packages\flaml\tune\tune.py", line 905, in run
+    result = evaluation_function(trial_to_run.config)
+  File "C:\MLOps_CoalMine_Bearing_Predictive_Maintenance\.venv\Lib\site-packages\flaml\automl\state.py", line 305, in _compute_with_config_base
+    ) = compute_estimator(
+  File "C:\MLOps_CoalMine_Bearing_Predictive_Maintenance\.venv\Lib\site-packages\flaml\automl\ml.py", line 379, in compute_estimator
+    val_loss, metric_for_logging, train_time, pred_time = get_val_loss(
+  File "C:\MLOps_CoalMine_Bearing_Predictive_Maintenance\.venv\Lib\site-packages\flaml\automl\ml.py", line 543, in get_val_loss
+    estimator.fit(X_train, y_train, budget=budget, free_mem_ratio=free_mem_ratio, **fit_kwargs)
+  File "C:\MLOps_CoalMine_Bearing_Predictive_Maintenance\.venv\Lib\site-packages\flaml\automl\model.py", line 324, in fit
+    train_time = self._fit(X_train, y_train, **kwargs)
+  File "C:\MLOps_CoalMine_Bearing_Predictive_Maintenance\.venv\Lib\site-packages\flaml\automl\model.py", line 271, in _fit
+    model = self.estimator_class(**self.params)
+TypeError: LogisticRegression.__init__() got an unexpected keyword argument 'n_jobs'
+2026-12-10 20:54:07 | INFO     | src.data_ingestion:data_ingestion:29 | Data Ingestion Completed Successfully with (50000, 30)
+2026-12-10 20:54:07 | INFO     | src.data_ingestion:data_ingestion:30 | Dataset Columns ....Index(['record_id', 'timestamp', 'mine_id', 'conveyor_id', 'idler_id',
+       'vibration_rms', 'vibration_peak', 'vibration_kurtosis',
+       'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude',
+       'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature',
+       'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity',
+       'dust_concentration', 'moisture_level', 'operating_hours',
+       'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours',
+       'last_maintenance_hours', 'previous_failure_count',
+       'seal_condition_score', 'bearing_age_months', 'failure_within_7_days'],
+      dtype='str')
+2026-12-10 20:54:07 | INFO     | src.data_preprocessing:data_preprocessing:33 | The Data Preprocessing Started......
+2026-12-10 20:54:08 | INFO     | src.data_preprocessing:data_preprocessing:40 | After dropping duplicated values : (50000, 30)
+2026-12-10 20:54:08 | INFO     | src.data_preprocessing:data_preprocessing:56 | Independent Columns (X): Index(['vibration_rms', 'vibration_peak', 'vibration_kurtosis',
+       'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude',
+       'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature',
+       'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity',
+       'dust_concentration', 'moisture_level', 'operating_hours',
+       'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours',
+       'last_maintenance_hours', 'previous_failure_count',
+       'seal_condition_score', 'bearing_age_months'],
+      dtype='str')
+2026-12-10 20:54:08 | INFO     | src.data_preprocessing:data_preprocessing:57 | Target Column (y): failure_within_7_days
+2026-12-10 20:54:08 | INFO     | src.data_preprocessing:data_preprocessing:68 | Train Data Shape: (35000, 24) | Test Data Shape: (15000, 24)
+2026-12-10 20:54:08 | INFO     | src.data_preprocessing:data_preprocessing:109 | Transform Train Data Shape: (35000, 24) | Transform Test Data Shape: (15000, 24)
+2026-12-10 20:54:08 | INFO     | src.data_preprocessing:data_preprocessing:125 | Before Resample y_train: (35000,) | After Resample y_train: (65760,)
+2026-12-10 20:54:08 | INFO     | src.data_preprocessing:data_preprocessing:133 | The Data Preprocessing Completed Successfully .....
+2026-12-10 21:02:37 | INFO     | src.data_ingestion:data_ingestion:29 | Data Ingestion Completed Successfully with (50000, 30)
+2026-12-10 21:02:37 | INFO     | src.data_ingestion:data_ingestion:30 | Dataset Columns ....Index(['record_id', 'timestamp', 'mine_id', 'conveyor_id', 'idler_id',
+       'vibration_rms', 'vibration_peak', 'vibration_kurtosis',
+       'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude',
+       'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature',
+       'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity',
+       'dust_concentration', 'moisture_level', 'operating_hours',
+       'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours',
+       'last_maintenance_hours', 'previous_failure_count',
+       'seal_condition_score', 'bearing_age_months', 'failure_within_7_days'],
+      dtype='str')
+2026-12-10 21:02:37 | INFO     | src.data_preprocessing:data_preprocessing:33 | The Data Preprocessing Started......
+2026-12-10 21:02:37 | INFO     | src.data_preprocessing:data_preprocessing:40 | After dropping duplicated values : (50000, 30)
+2026-12-10 21:02:37 | INFO     | src.data_preprocessing:data_preprocessing:56 | Independent Columns (X): Index(['vibration_rms', 'vibration_peak', 'vibration_kurtosis',
+       'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude',
+       'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature',
+       'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity',
+       'dust_concentration', 'moisture_level', 'operating_hours',
+       'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours',
+       'last_maintenance_hours', 'previous_failure_count',
+       'seal_condition_score', 'bearing_age_months'],
+      dtype='str')
+2026-12-10 21:02:37 | INFO     | src.data_preprocessing:data_preprocessing:57 | Target Column (y): failure_within_7_days
+2026-12-10 21:02:37 | INFO     | src.data_preprocessing:data_preprocessing:68 | Train Data Shape: (35000, 24) | Test Data Shape: (15000, 24)
+2026-12-10 21:02:37 | INFO     | src.data_preprocessing:data_preprocessing:109 | Transform Train Data Shape: (35000, 24) | Transform Test Data Shape: (15000, 24)
+2026-12-10 21:02:38 | INFO     | src.data_preprocessing:data_preprocessing:125 | Before Resample y_train: (35000,) | After Resample y_train: (65760,)
+2026-12-10 21:02:38 | INFO     | src.data_preprocessing:data_preprocessing:133 | The Data Preprocessing Completed Successfully .....
+2026-12-10 21:02:38 | ERROR    | src.model_builder:model_build:69 | Error in Model Building: # rows in X_train must match length of y_train.
+2026-12-10 21:22:24 | INFO     | src.data_ingestion:data_ingestion:29 | Data Ingestion Completed Successfully with (50000, 30)
+2026-12-10 21:22:24 | INFO     | src.data_ingestion:data_ingestion:30 | Dataset Columns ....Index(['record_id', 'timestamp', 'mine_id', 'conveyor_id', 'idler_id',
+       'vibration_rms', 'vibration_peak', 'vibration_kurtosis',
+       'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude',
+       'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature',
+       'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity',
+       'dust_concentration', 'moisture_level', 'operating_hours',
+       'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours',
+       'last_maintenance_hours', 'previous_failure_count',
+       'seal_condition_score', 'bearing_age_months', 'failure_within_7_days'],
+      dtype='str')
+2026-12-10 21:22:24 | INFO     | src.data_preprocessing:data_preprocessing:33 | The Data Preprocessing Started......
+2026-12-10 21:22:24 | INFO     | src.data_preprocessing:data_preprocessing:40 | After dropping duplicated values : (50000, 30)
+2026-12-10 21:22:24 | INFO     | src.data_preprocessing:data_preprocessing:56 | Independent Columns (X): Index(['vibration_rms', 'vibration_peak', 'vibration_kurtosis',
+       'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude',
+       'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature',
+       'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity',
+       'dust_concentration', 'moisture_level', 'operating_hours',
+       'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours',
+       'last_maintenance_hours', 'previous_failure_count',
+       'seal_condition_score', 'bearing_age_months'],
+      dtype='str')
+2026-12-10 21:22:24 | INFO     | src.data_preprocessing:data_preprocessing:57 | Target Column (y): failure_within_7_days
+2026-12-10 21:22:24 | INFO     | src.data_preprocessing:data_preprocessing:68 | Train Data Shape: (35000, 24) | Test Data Shape: (15000, 24)
+2026-12-10 21:22:24 | INFO     | src.data_preprocessing:data_preprocessing:109 | Transform Train Data Shape: (35000, 24) | Transform Test Data Shape: (15000, 24)
+2026-12-10 21:22:24 | INFO     | src.data_preprocessing:data_preprocessing:125 | Before Resample y_train: (35000,) | After Resample y_train: (65760,)
+2026-12-10 21:22:24 | INFO     | src.data_preprocessing:data_preprocessing:133 | The Data Preprocessing Completed Successfully .....
+2026-12-10 21:24:38 | INFO     | src.data_ingestion:data_ingestion:29 | Data Ingestion Completed Successfully with (50000, 30)
+2026-12-10 21:24:38 | INFO     | src.data_ingestion:data_ingestion:30 | Dataset Columns ....Index(['record_id', 'timestamp', 'mine_id', 'conveyor_id', 'idler_id',
+       'vibration_rms', 'vibration_peak', 'vibration_kurtosis',
+       'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude',
+       'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature',
+       'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity',
+       'dust_concentration', 'moisture_level', 'operating_hours',
+       'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours',
+       'last_maintenance_hours', 'previous_failure_count',
+       'seal_condition_score', 'bearing_age_months', 'failure_within_7_days'],
+      dtype='str')
+2026-12-10 21:24:38 | INFO     | src.data_preprocessing:data_preprocessing:33 | The Data Preprocessing Started......
+2026-12-10 21:24:38 | INFO     | src.data_preprocessing:data_preprocessing:40 | After dropping duplicated values : (50000, 30)
+2026-12-10 21:24:38 | INFO     | src.data_preprocessing:data_preprocessing:56 | Independent Columns (X): Index(['vibration_rms', 'vibration_peak', 'vibration_kurtosis',
+       'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude',
+       'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature',
+       'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity',
+       'dust_concentration', 'moisture_level', 'operating_hours',
+       'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours',
+       'last_maintenance_hours', 'previous_failure_count',
+       'seal_condition_score', 'bearing_age_months'],
+      dtype='str')
+2026-12-10 21:24:38 | INFO     | src.data_preprocessing:data_preprocessing:57 | Target Column (y): failure_within_7_days
+2026-12-10 21:24:38 | INFO     | src.data_preprocessing:data_preprocessing:68 | Train Data Shape: (35000, 24) | Test Data Shape: (15000, 24)
+2026-12-10 21:24:38 | INFO     | src.data_preprocessing:data_preprocessing:109 | Transform Train Data Shape: (35000, 24) | Transform Test Data Shape: (15000, 24)
+2026-12-10 21:24:38 | INFO     | src.data_preprocessing:data_preprocessing:125 | Before Resample y_train: (35000,) | After Resample y_train: (65760,)
+2026-12-10 21:24:38 | INFO     | src.data_preprocessing:data_preprocessing:133 | The Data Preprocessing Completed Successfully .....
+2026-12-10 21:25:45 | INFO     | src.model_predictor:model_predictor:6 | Starting model Prediction...
+2026-12-10 21:25:45 | INFO     | src.model_evaluator:model_evaluate:10 | Starting model evaluation...
+2026-12-10 21:25:45 | INFO     | src.model_evaluator:model_evaluate:17 | Model Evaluation completed successfully
+2026-12-10 21:25:45 | INFO     | src.model_evaluator:model_evaluate:19 | Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.99      0.99      0.99     14106
+           1       0.90      0.87      0.89       894
+
+    accuracy                           0.99     15000
+   macro avg       0.95      0.93      0.94     15000
+weighted avg       0.99      0.99      0.99     15000
+
